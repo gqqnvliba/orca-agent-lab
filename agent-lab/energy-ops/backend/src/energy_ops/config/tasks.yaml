@@ -1,0 +1,39 @@
+monitor_task:
+  description: >
+    巡检示范光伏储能电站当前运行状态：
+    1) 用 station_data 查询 overview、inverters、strings、bess；
+    2) 如需计算偏差/占比，用 code_exec 沙箱写代码分析（变量 data 已注入）；
+    3) 输出异常清单：每条包含设备ID、现象、异常数值、与正常基准的偏差。
+    注意区分"待确认异常"与"明显异常"。
+  expected_output: >
+    异常清单（markdown 表格）+ 一句话整体状态评估。
+    若全部正常则明确说明"今日无异常"。
+
+diagnosis_task:
+  description: >
+    对监控值班员发现的每条异常做根因分析：
+    1) 先用 skill_list 查看技能列表，若匹配逆变器或电池安全场景，用 load_skill 加载对应技能后严格按其流程执行；
+    2) 用 station_data/weather 补充证据，用 code_exec 做数值对比；
+    3) 结合天气判断是否环境因素；结合你的记忆回想该设备历史故障。
+    每条异常输出：根因 / 置信度(高中低) / 建议处置步骤 / 是否需要立即派单。
+  expected_output: >
+    诊断结论表：设备ID | 现象 | 根因 | 置信度 | 处置建议 | 紧急程度。
+    并注明使用了哪些技能。
+
+dispatch_task:
+  description: >
+    依据诊断结论创建工单：
+    - 安全类（电池温度超限等）→ severity=critical
+    - 设备故障 → severity=major
+    - 天气/积尘/计划性 → severity=normal
+    每张工单 detail 包含：现象、根因、处置步骤、安全注意。
+    创建后用 ticket_system list 确认全部工单。
+  expected_output: >
+    已创建工单的编号与清单确认。
+
+report_task:
+  description: >
+    汇总本次巡检、诊断、工单全部结果，撰写当日运维日报，
+    严格按照你的 backstory 中规定的日报格式输出。
+  expected_output: >
+    完整 markdown 日报，含：今日概览、异常与诊断表、工单列表、明日建议。

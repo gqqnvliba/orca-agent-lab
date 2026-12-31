@@ -1,0 +1,41 @@
+{
+  "station": {
+    "id": "PV-DEMO-001",
+    "name": "示范光伏储能电站",
+    "capacity_mw": 50,
+    "location": "宁夏银川",
+    "units": {
+      "inverters": [
+        {"id": "INV-01", "status": "running", "output_kw": 4820, "temp_c": 42.5, "efficiency": 0.982},
+        {"id": "INV-02", "status": "offline", "output_kw": 0, "temp_c": 0, "efficiency": null, "last_online": "2026-12-31T06:12:00+08:00"},
+        {"id": "INV-03", "status": "running", "output_kw": 4755, "temp_c": 44.1, "efficiency": 0.979},
+        {"id": "INV-04", "status": "running", "output_kw": 4790, "temp_c": 43.2, "efficiency": 0.981}
+      ],
+      "strings": [
+        {"id": "STR-3A", "inverter": "INV-03", "output_kw": 1180, "expected_kw": 1190, "ratio": 0.99},
+        {"id": "STR-3B", "inverter": "INV-03", "output_kw": 720, "expected_kw": 1195, "ratio": 0.60},
+        {"id": "STR-4A", "inverter": "INV-04", "output_kw": 1195, "expected_kw": 1185, "ratio": 1.01}
+      ],
+      "bess": {
+        "pcs": [
+          {"id": "PCS-01", "status": "running", "power_kw": -850, "temp_c": 38.0},
+          {"id": "PCS-02", "status": "running", "power_kw": -820, "temp_c": 39.5}
+        ],
+        "battery_rooms": [
+          {"id": "BAT-A", "soc_pct": 62, "max_temp_c": 33.5, "cell_delta_mv": 18},
+          {"id": "BAT-B", "soc_pct": 58, "max_temp_c": 51.2, "cell_delta_mv": 45}
+        ]
+      }
+    }
+  },
+  "weather": {
+    "location": "宁夏银川",
+    "condition": "沙尘暴",
+    "temp_c": 2,
+    "wind_scale": 6,
+    "pm10": 850,
+    "irradiance_ratio": 0.45,
+    "summary": "强沙尘暴，能见度低，辐照度较正常值低约55%，预计持续至明日凌晨"
+  },
+  "generated_at": "2026-12-31T10:30:00+08:00"
+}
